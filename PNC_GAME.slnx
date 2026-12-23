@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PNC_GAME/PNC_GAME.vcxproj" Id="2511f010-c20e-4fac-a39d-8cdea1278c70" />
+</Solution>
