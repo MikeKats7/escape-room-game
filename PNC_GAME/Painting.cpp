@@ -35,7 +35,7 @@ void Painting::drawScreen()
 	float big_w = big_h * m_width / m_height; //same proportions as small version of painting
 	graphics::Brush pic;
 	pic.outline_opacity = 0.0f;
-	pic.texture = m_showing_back ? "assets/painting_flipped.png" : m_texture;
+	pic.texture = m_showing_back ? "assets/painting_flipped.png" : "assets/painting.png";
 
 	//draws bigger version of the painting in the middle of the screen to simulate (inspect)
 	graphics::drawRect(CANVAS_W / 2.0f, CANVAS_H / 2.0f, big_w, big_h, pic); 

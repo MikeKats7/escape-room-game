@@ -14,8 +14,8 @@ void Room1::init()
     safe->setDescription("Ah what was the code...  my cats birthday right?");
     addInteractable(safe);
 
-    Painting* painting = new Painting("painting", "assets/painting.png", 1200, 750.0f, 90.0f);
-    painting->setPosition(600.0f, 300.0f);
+    Painting* painting = new Painting("painting", "assets/painting_small.png", 119.0f, 160.0f, 120.0f);
+    painting->setPosition(1200.0f, 585.0f);
     painting->setDescription("So cute... this was taken on Nenela's 3rd birthday");
     addInteractable(painting);
 
