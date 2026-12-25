@@ -68,11 +68,7 @@ void Safe::updateScreen(float dt, float mx, float my, bool clicked)
         if (m_result_timer <= 0.0f)
         {
             if (m_result == CORRECT)
-            {
-                m_state = OPEN_WITH_KEY;
-                m_texture = "assets/safe_open_key.png";
                 m_screen_open = false;
-            }
             m_result = NONE;
             m_input.clear();                   // after a wrong code, start again
         }
@@ -88,6 +84,12 @@ void Safe::updateScreen(float dt, float mx, float my, bool clicked)
     {
         m_result = (m_input == m_code) ? CORRECT : WRONG;
         m_result_timer = MESSAGE_TIME;
+
+        if (m_result == CORRECT)
+        {
+            m_state = OPEN_WITH_KEY;
+            m_texture = "assets/safe_open_key.png";
+        }
     }
 }
 
