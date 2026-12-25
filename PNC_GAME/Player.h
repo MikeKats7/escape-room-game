@@ -15,9 +15,10 @@ class Player : public Box{
 
 public:
 
-	Player(const std::string name);
+	Player(const std::string& name);
 
 	void init() override;
 	void update(float dt) override;
 	void draw() override;
+	void stop();                              // cancels walking (a menu or screen opened)
 };

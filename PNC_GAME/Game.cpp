@@ -51,6 +51,8 @@ void Game::update(float dt)
 
     if (!was_busy && !level->isBusy())      // the player ignores clicks used by menus and screens
         m_player->update(dt);
+    else
+        m_player->stop();
 }
 
 void Game::draw()
@@ -58,8 +60,8 @@ void Game::draw()
     Level* level = m_levels[m_current_level];
     level->draw();
 
-    if (!level->hasOpenScreen())           
-        m_player->draw();
+    m_player->draw();
+    level->drawUI();
 }
 
 

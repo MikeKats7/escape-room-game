@@ -6,7 +6,7 @@
 class Interactable;
 
 
-class Level : GameObject {
+class Level : public GameObject {
 protected:
 	std::string m_background;
 	std::vector<GameObject*> m_objects;
@@ -32,11 +32,11 @@ public:
 	void init() override;
 	void update(float dt) override;
 	void draw() override;
+	void drawUI() const;                      // message, menu and screens, drawn above the player
 
 	void addInteractable(Interactable* obj);
 	void addObject(GameObject* obj);
 
-	bool hasOpenScreen() const { return m_focus != nullptr; }
 	bool isBusy() const { return m_focus != nullptr || m_menu_target != nullptr; }
 
 };

@@ -6,7 +6,7 @@ class Interactable : public Box
 protected: 
 	std::string m_texture;
 	std::string m_description = "...";
-	bool m_screen_open;
+	bool m_screen_open = false;
 
 
 	static bool inRect(float mx, float my, float cx, float cy, float w, float h);

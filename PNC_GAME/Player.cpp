@@ -1,11 +1,14 @@
 #include "Player.h"
 #include "sgg/graphics.h"
 #include "sgg/scancodes.h"
-#include "cmath"
-#include <iostream>
+#include "Config.h"
+#include <algorithm>
+#include <cmath>
+
+static const float EDGE_MARGIN = 60.0f;   // how close to the screen edges the player can walk
 
 
-Player::Player(const std::string name) : Box(name,1053.0f, 600.0f, 380.0f)
+Player::Player(const std::string& name) : Box(name,1053.0f, 600.0f, 380.0f)
 {
 }
 
@@ -58,6 +61,8 @@ void Player::update(float dt)
 	}
 
 
+	m_pos_x = std::clamp(m_pos_x, EDGE_MARGIN, CANVAS_W - EDGE_MARGIN);
+
 	float moved = fabs(m_pos_x - old_x);
 	m_moving = (moved > 0.0f);
 
@@ -78,6 +83,12 @@ void Player::update(float dt)
 		m_anim_distance = 0.0f;
 	}
 
+}
+
+void Player::stop()
+{
+	m_target_x = m_pos_x;
+	m_moving = false;
 }
 
 void Player::draw()
