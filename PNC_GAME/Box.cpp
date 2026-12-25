@@ -2,7 +2,7 @@
 #include "cmath"
 
 
-Box::Box(const std::string name, float img_w, float img_h, float height) 
+Box::Box(const std::string& name, float img_w, float img_h, float height) 
 	: GameObject(name), m_width( height * img_w / img_h), m_height(height)
 {
 }

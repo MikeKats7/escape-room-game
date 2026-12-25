@@ -106,6 +106,10 @@ void Level::draw()
 		ob->draw();
 	}
 
+}
+
+void Level::drawUI() const
+{
 	if (m_message_timer > 0.0f)
 	{
 		graphics::Brush msg;
