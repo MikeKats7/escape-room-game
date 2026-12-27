@@ -61,6 +61,7 @@ void Game::draw()
     level->draw();
 
     m_player->draw();
+    m_inventory.draw();
     level->drawUI();
 }
 

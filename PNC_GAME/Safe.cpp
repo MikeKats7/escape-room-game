@@ -1,6 +1,8 @@
 #include "Safe.h"
 #include "sgg/graphics.h"
 #include "Config.h"
+#include "Game.h"
+
 
 static const std::string HINT = "* Use keyboard to type in the passcode";
 
@@ -45,7 +47,7 @@ void Safe::onUse()
 	{
 		m_state = OPEN_EMPTY;
 		m_texture = "assets/safe_open_empty.png";
-		//TODO : PLACE KEY IN INVENTORY
+        m_game->getInventory().add("room1_key", "assets/room1_key.png", 140.0f, 100.0f);
 	}
 }
 

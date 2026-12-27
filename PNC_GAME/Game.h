@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include "Inventory.h"
 
 
 class Level;
@@ -14,6 +15,9 @@ class Game {
 	std::vector<Level*> m_levels;
 	int m_current_level = 0;
 	
+	Inventory m_inventory;
+
+
 public:
 	
 	
@@ -24,6 +28,8 @@ public:
 	void init();
 	void update(float dt);
 	void draw();
+
+	Inventory& getInventory() { return m_inventory; }
 	
 
 		
