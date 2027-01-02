@@ -68,8 +68,7 @@ void Level::update(float dt)
 			}
 			else if (overLookIcon(mx, my))
 			{
-				m_message = m_menu_target->getDescription();
-				m_message_timer = 4.0f;
+				showMessage(m_menu_target->getDescription());
 			}
 			m_menu_target = nullptr;               // any click closes the menu
 		}
@@ -117,7 +116,7 @@ void Level::drawUI() const
 		graphics::drawText(100.0f, 880.0f, 40.0f, m_message, msg);
 	}
 
-	if (m_menu_target) // calls the drawMeny function only if there is a menu to draw
+	if (m_menu_target) // calls the drawMenu function only if there is a menu to draw
 		drawMenu();
 
 	if (m_focus) // calls the drawScreen funtion only if there is a screen to draw
@@ -179,4 +178,10 @@ bool Level::overUseIcon(float mx, float my) const
 bool Level::overLookIcon(float mx, float my) const
 {
 	return inCircle(mx, my, m_menu_x + ICON_DX, m_menu_y + ICON_DY, ICON_R);
+}
+
+void Level::showMessage(const std::string& text)
+{
+	m_message = text;
+	m_message_timer = 4.0f;
 }

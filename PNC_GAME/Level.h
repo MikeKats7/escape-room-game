@@ -36,6 +36,7 @@ public:
 
 	void addInteractable(Interactable* obj);
 	void addObject(GameObject* obj);
+	void showMessage(const std::string& text);
 
 	bool isBusy() const { return m_focus != nullptr || m_menu_target != nullptr; }
 

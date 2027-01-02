@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include "Inventory.h"
-
+#include <string>
 
 class Level;
 class Player;
@@ -30,6 +30,8 @@ public:
 	void draw();
 
 	Inventory& getInventory() { return m_inventory; }
+
+	void showMessage(const std::string& text);
 	
 
 		

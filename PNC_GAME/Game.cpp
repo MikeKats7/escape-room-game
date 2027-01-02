@@ -65,6 +65,10 @@ void Game::draw()
     level->drawUI();
 }
 
+void Game::showMessage(const std::string& text)
+{
+    m_levels[m_current_level]->showMessage(text);
+}
 
 Game* Game::getInstance() {
     if (!m_instance)

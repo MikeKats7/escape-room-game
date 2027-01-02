@@ -48,7 +48,13 @@ void Safe::onUse()
 		m_state = OPEN_EMPTY;
 		m_texture = "assets/safe_open_empty.png";
         m_game->getInventory().add("room1_key", "assets/room1_key.png", 140.0f, 100.0f);
+        m_game->showMessage("There it is! Now i can leave this room.");
 	}
+    else
+    {
+        m_game->showMessage("Safe is empty.");
+
+    }
 }
 
 void Safe::updateScreen(float dt, float mx, float my, bool clicked)
