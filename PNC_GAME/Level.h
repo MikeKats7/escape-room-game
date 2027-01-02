@@ -23,6 +23,7 @@ protected:
 	bool overUseIcon(float mx, float my) const;
 	bool overLookIcon(float mx, float my) const;
 	void drawMenu() const;
+	float menuDirection() const;
 
 
 public:

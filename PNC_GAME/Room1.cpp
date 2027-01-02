@@ -1,6 +1,8 @@
 #include "Room1.h"
 #include "Safe.h"
 #include "Painting.h"
+#include "Door.h"
+
 
 Room1::Room1() : Level("room1","assets/room1.png")
 {
@@ -18,6 +20,11 @@ void Room1::init()
     painting->setPosition(1200.0f, 585.0f);
     painting->setDescription("So cute... this was taken on Nenela's 3rd birthday");
     addInteractable(painting);
+
+    Door* door = new Door("door", 110.0f, 496.0f, "room1_key");
+    door->setPosition(1608.0f, 561.0f);
+    door->setDescription("Mom locked it from the outside.");
+    addInteractable(door);
 
 
 	Level::init();

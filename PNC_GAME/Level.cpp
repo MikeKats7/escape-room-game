@@ -132,7 +132,8 @@ void Level::drawMenu() const
 	float mx = graphics::windowToCanvasX((float)ms.cur_pos_x);
 	float my = graphics::windowToCanvasY((float)ms.cur_pos_y);
 
-	float x = m_menu_x + ICON_DX;
+	float x = m_menu_x + menuDirection() * ICON_DX;
+	float label_x = (menuDirection() > 0.0f) ? x + 45.0f : x - 100.0f;
 	float use_y = m_menu_y - ICON_DY;
 	float look_y = m_menu_y + ICON_DY;
 
@@ -153,9 +154,9 @@ void Level::drawMenu() const
 	graphics::Brush txt;
 	txt.fill_color[0] = txt.fill_color[1] = txt.fill_color[2] = 1.0f;
 	if (overUseIcon(mx, my))
-		graphics::drawText(x + 45.0f, use_y + 10.0f, 30.0f, "Use", txt);
+		graphics::drawText(label_x, use_y + 10.0f, 30.0f, "Use", txt);
 	else if (overLookIcon(mx, my))
-		graphics::drawText(x + 45.0f, look_y + 10.0f, 30.0f, "Look", txt);
+		graphics::drawText(label_x, look_y + 10.0f, 30.0f, "Look", txt);
 }
 
 void Level::addObject(GameObject* ob)
@@ -171,17 +172,24 @@ void Level::addInteractable(Interactable* obj)
 
 bool Level::overUseIcon(float mx, float my) const
 {
-	return inCircle(mx, my, m_menu_x + ICON_DX, m_menu_y - ICON_DY, ICON_R);
+	return inCircle(mx, my, m_menu_x + menuDirection() * ICON_DX, m_menu_y - ICON_DY, ICON_R);
 }
 
 
 bool Level::overLookIcon(float mx, float my) const
 {
-	return inCircle(mx, my, m_menu_x + ICON_DX, m_menu_y + ICON_DY, ICON_R);
+	return inCircle(mx, my, m_menu_x + menuDirection() * ICON_DX, m_menu_y + ICON_DY, ICON_R);
 }
 
 void Level::showMessage(const std::string& text)
 {
 	m_message = text;
 	m_message_timer = 4.0f;
+}
+
+float Level::menuDirection() const
+{
+	if (m_menu_x > CANVAS_W - 170.0f)
+		return -1.0f;
+	return 1.0f;
 }

@@ -23,7 +23,7 @@ public:
 
     virtual void onUse() {}                                           // "use" from the menu
     virtual void updateScreen(float dt, float mx, float my, bool clicked) {}    // input while its screen is open
-    virtual void drawScreen() {}                                      // what its screen looks like
+    virtual void drawScreen() {}                                      // what the screen looks like when clicked
 
     bool isScreenOpen() const { return m_screen_open; }
     const std::string& getDescription() const { return m_description; }
